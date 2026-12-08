@@ -7,16 +7,14 @@
 喜欢把「一个模糊需求」独立走完设计、开发、上线与验收。
 
 > 我记录自己做过的东西：项目、工程决策，以及踩过的坑。
-> Portfolio & build log → [menglong-build-log.netlify.app](https://menglong-build-log.netlify.app)
+> Portfolio & build log → [wml.ailoong.net.cn](https://wml.ailoong.net.cn/)
 
 ## 现在在做什么 · What I'm working on
 
-- 🎮 **LOL-RAG** — 用官方 Data Dragon 数据 + 手写 Function Calling 做的英雄联盟数据 Agent，
-  Agent 必须查工具才能回答，前端把每次工具调用轨迹摊开给用户看。
-  M2 检索层 + M3 Agentic 路由已完成：手写 TF-IDF/余弦检索，436 篇语料（示例攻略 + 自动档案）。
-  （173 英雄 / 254 件召唤师峡谷装备 / 数据版本 16.22.1）
-- 🧩 **Agent 工具调用** — 研究 function calling 协议、工具白名单、错误回传与多轮循环的边界。
-- 📚 **RAG** — 从向量检索的基本原理（embedding、余弦相似度）到可部署的检索服务。
+- 🎮 **光屿游戏厅** — 把个人游戏项目收拢成可持续更新的单机游戏合集，当前上线《光豆防线》3D 塔防与《虫潮：最后的防线》。[在线试玩](https://game.ailoong.net.cn/)
+- 🤖 **AI Passport** — ESP32-C3 语音宠物徽章：长按对话，音频经 WebSocket 推流到本地桥接服务，串起 Whisper、DeepSeek 与 TTS，并让 LVGL UI 和宠物动画跟随对话状态。
+- 🧩 **Requirement Review Agent** — 面向需求文档的多角色评审助手，处理 PDF 文本与流程图识别，生成 Mermaid 草稿和结构化评审结论。
+- 📚 **RAG · Agent** — 持续完善 KnowledgeOps RAG 与 Weekend Merge，重点是可引用检索、工具白名单、失败降级和可观察的 Agent 编排。
 
 ## 关于我 · About
 
@@ -30,10 +28,13 @@
 
 | 项目 | 说明 | 技术栈 | 链接 |
 | --- | --- | --- | --- |
-| 🆕 **LOL-RAG**<br/>英雄联盟数据 Agent | 官方 Data Dragon 数据 + 示例攻略语料；模型通过 4 个白名单工具回答，并在结构化查询与向量检索之间自主路由；对话页展示可折叠的工具调用轨迹。 | React · FastAPI · DeepSeek Function Calling · SQLite · TF-IDF 检索 · Render · Netlify | [repo](https://github.com/wml516518/lol-rag) · Demo: https://lol-rag.netlify.app |
-| **KnowledgeOps RAG** | 公开文档问答 Demo：上传解析 → 向量检索 → 基于资料回答，强调可部署的服务边界。 | React · FastAPI · Supabase pgvector · DashScope · Render · Netlify | [repo](https://github.com/wml516518/knowledgeops-rag) · [live](https://knowledgeops-rag-menglong.netlify.app) |
-| **Weekend Merge**<br/>周末共识局 | 双人周末决策 Agent：通过可观察的工具调用生成三套折中方案，一方否决后只重排受影响区段。 | React · TypeScript · Gemini Function Calling · Netlify Functions · Open-Meteo | [repo](https://github.com/wml516518/weekend-merge) · [live](https://weekend-merge-wml516518.netlify.app) |
-| **个人主页 + 构建日志** | 中英双语作品入口与公开项目记录，中文为唯一人工编辑源，英文由 CI 自动翻译生成。 | React 19 · Vite · TypeScript · Netlify | [repo](https://github.com/wml516518/menglong-build-log) · [live](https://menglong-build-log.netlify.app) |
+| 🆕 **光屿游戏厅**<br/>光豆防线 / 虫潮 | 可缩放观赏的 3D 小岛塔防与生存动作游戏合集，包含程序化场景、动态天气、桌面与手机布局。 | Three.js · WebGL 2 · Phaser · GitHub Pages | [repo](https://github.com/wml516518/lightbean-defense) · [play](https://game.ailoong.net.cn/) |
+| **AI Passport**<br/>ESP32-C3 宠物徽章 | 按住说话后把音频推流到本地桥接服务，完成 ASR、LLM 与 TTS；宠物形象、互动次数和屏幕文字随对话状态更新。 | ESP-IDF · ESP32-C3 · LVGL · WebSocket · Whisper · DeepSeek | [repo](https://github.com/wml516518/ai-passport) |
+| **Requirement Review Agent**<br/>需求评审助手 | 提取 PDF 文字与流程图候选页，生成 Mermaid 草稿，并按产品、测试、用户或自定义角色输出结构化评审结论。 | React · PDF.js · PyMuPDF · Mermaid · OpenAI Compatible · Render | [repo](https://github.com/wml516518/requirement-review-agent) · [live](https://requirement-review.onrender.com/) |
+| **KnowledgeOps RAG** | 面向技术团队知识库的通用 RAG 问答，文档分块后写入 pgvector，支持相关度过滤、证据引用与演示数据兜底。 | React · FastAPI · Supabase pgvector · DashScope · DeepSeek | [repo](https://github.com/wml516518/knowledgeops-rag) · [demo](https://wml.ailoong.net.cn/apps/knowledgeops-rag/) |
+| **Weekend Merge**<br/>周末共识局 | 2–6 人周末协商 Agent：成员独立填写偏好，模型通过受控工具调用生成三套折中方案，并在否决后只重排受影响区段。 | React · TypeScript · DeepSeek Function Calling · Node.js / SQLite · Cloudflare Tunnel · Open-Meteo | [repo](https://github.com/wml516518/weekend-merge) · [live](https://weekendmerge.ailoong.net.cn) |
+| **个人主页 + 构建日志** | 中英双语作品入口与公开项目记录，中文为唯一人工编辑源，英文由 CI 自动翻译生成。 | React 19 · Vite · TypeScript · Nginx · Cloudflare | [repo](https://github.com/wml516518/menglong-build-log) · [live](https://wml.ailoong.net.cn/) |
+| **AI Chat Playground** | 带 Prompt 预设和 FastAPI 后端层的流式 AI 聊天界面。 | React · FastAPI · Python · Nginx | [repo](https://github.com/wml516518/ai-chat-playground) · [live](https://wml.ailoong.net.cn/playground/) |
 
 ## 技术栈 · Tech Stack
 
@@ -73,18 +74,18 @@
 - **浙江轩威医疗科技** · .NET 软件工程师（2017.11 – 2019.04）— 护士监护信息系统（NIS）模块设计与交付。
 - **浙江万里扬** · 软件开发工程师（2016.06 – 2017.10）— 内部管理系统开发与 ERP 二次开发。
 
-详细履历见 [个人主页](https://menglong-build-log.netlify.app)。
+详细履历见 [个人主页](https://wml.ailoong.net.cn/)。
 
 ## 构建日志 · Build Log
 
-项目背后的取舍都写在 [Build Log](https://menglong-build-log.netlify.app/#/build-log) 里：
+项目背后的取舍都写在 [Build Log](https://wml.ailoong.net.cn/#/build-log) 里：
 
-- [KnowledgeOps RAG 文档问答](https://menglong-build-log.netlify.app/#/build-log/knowledgeops-rag) — 上传解析、向量检索与可部署服务边界
-- [AI Chat Playground](https://menglong-build-log.netlify.app/#/build-log/ai-chat-playground) — 流式聊天界面与 FastAPI 后端层
-- [个人主页与构建日志](https://menglong-build-log.netlify.app/#/build-log/portfolio-homepage) — 双语内容与自动翻译流水线
+- [KnowledgeOps RAG 文档问答](https://wml.ailoong.net.cn/#/build-log/knowledgeops-rag) — 上传解析、向量检索与可部署服务边界
+- [AI Chat Playground](https://wml.ailoong.net.cn/#/build-log/ai-chat-playground) — 流式聊天界面与 FastAPI 后端层
+- [个人主页与构建日志](https://wml.ailoong.net.cn/#/build-log/portfolio-homepage) — 双语内容与自动翻译流水线
 
 ## 联系 · Contact
 
 - GitHub：[@wml516518](https://github.com/wml516518)
 - Email：[wml565868@gmail.com](mailto:wml565868@gmail.com)
-- Portfolio：[menglong-build-log.netlify.app](https://menglong-build-log.netlify.app)
+- Portfolio：[wml.ailoong.net.cn](https://wml.ailoong.net.cn/)
